@@ -1,0 +1,38 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Public profile information for a user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique Firebase Auth ID." },
+        "displayName": { "type": "string", "description": "The user's public display name." },
+        "photoURL": { "type": "string", "description": "The user's profile picture URL." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the profile was created." }
+      },
+      "required": ["uid", "displayName", "createdAt"]
+    },
+    "Contact": {
+      "title": "Contact",
+      "description": "A saved wallet address in the user's address book.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "The name of the contact." },
+        "address": { "type": "string", "description": "The wallet address (0x...)." },
+        "ownerUid": { "type": "string", "description": "The UID of the user who owns this contact." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the contact was added." }
+      },
+      "required": ["name", "address", "ownerUid", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "User",
+      "description": "Public user profiles."
+    },
+    "/users/{uid}/contacts/{contactId}": {
+      "schema": "Contact",
+      "description": "User's private address book."
+    }
+  }
+}
